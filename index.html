@@ -1,246 +1,180 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Money ladders: where each one goes</title>
+<meta name="description" content="Transparent money ladder layers for GTA6 Trapped, with where each one goes.">
 <meta property="og:title" content="Money ladders: where each one goes"><meta property="og:image" content="https://majieddd.github.io/gta6-money-ladder/poster.jpg?2"><meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--bg:#0f1012;--panel:#17191c;--panel2:#1e2125;--line:#2a2e33;--text:#eceef0;--muted:#9aa1a9;--accent:#ffcf3f;--ok:#5ee08a;--warn:#ff7a59;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0f1012;--panel:#17191c;--panel2:#1e2125;--line:#2a2e33;--text:#eceef0;--muted:#9aa1a9;--accent:#ffcf3f;--ok:#5ee08a;--warn:#ff7a59;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
-a{color:var(--text)}
-.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
-header h1{font-size:30px;line-height:1.2;margin:12px 0 6px}
-header p{color:var(--muted);margin:0 0 4px;max-width:880px}
+a{color:var(--text)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 24px 80px}
 .tag{display:inline-block;font:600 12px/1 var(--mono);letter-spacing:.04em;padding:5px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
-h2{font-size:20px;margin:40px 0 12px}
+h1{margin:16px 0 4px}h1 svg{display:block;height:clamp(36px,5.4vw,60px);width:auto;max-width:100%;fill:var(--accent)}
+.lead{max-width:70ch;margin:8px 0 0;font-size:18px}.sub{color:var(--muted);max-width:80ch;margin:8px 0 0}
+h2{font-size:22px;line-height:1.25;margin:48px 0 6px}h2+p{color:var(--muted);max-width:72ch;margin:0 0 16px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
-ol.steps{margin:0;padding-left:22px} ol.steps li{margin:6px 0}
-code,.path{font-family:var(--mono);font-size:13.5px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all}
+code{font-family:var(--mono);font-size:13.5px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
 .btn{display:inline-block;font-weight:600;font-size:15px;text-decoration:none;border-radius:8px;padding:10px 14px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
-.btn.main{background:var(--accent);color:#111;border-color:var(--accent)}
+.btn.main{background:var(--accent);color:#111;border-color:var(--accent)}.btn:hover{filter:brightness(1.1)}
 .btn small{font-weight:500;opacity:.75;margin-left:4px}
-table.sum{width:100%;border-collapse:collapse;font-size:14.5px}
-table.sum th,table.sum td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-table.sum th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
-table.sum td.tc{font-family:var(--mono);white-space:nowrap;color:var(--accent)}
-.mny{font-family:var(--mono);color:var(--ok);white-space:nowrap} .mny.neg{color:var(--warn)}
-.tl{position:relative;height:58px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;margin:6px 0 22px}
-.tl .tick{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}
-.tl .tick b{position:absolute;bottom:-19px;left:-1px;font:400 11px/1 var(--mono);color:var(--muted);white-space:nowrap}
-.tl .zone{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.04) 6px 12px);border-left:1px dashed #3a3f45}
-.mk{position:absolute;top:22px;height:26px;background:var(--accent);border-radius:4px;text-decoration:none}
-.mk.warn{background:var(--warn)}
-.mk span{position:absolute;top:-16px;left:0;font:600 10.5px/1 var(--mono);color:var(--text);white-space:nowrap}
-.mk:nth-of-type(even) span{top:30px}
-.mk.r span{left:auto;right:0}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13px;margin-top:8px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.note{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:26px 0;overflow:hidden;scroll-margin-top:16px}
-.note-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;padding:18px 22px;border-bottom:1px solid var(--line);background:var(--panel2)}
-.note-head h3{margin:0;font-size:20px}
-.flagw{font:600 12px/1 var(--mono);color:var(--warn)}
-.num{font:700 14px/1 var(--mono);color:#111;background:var(--accent);padding:6px 8px;border-radius:6px}
-.note-body{padding:20px 22px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media (max-width:820px){.grid{grid-template-columns:1fr}}
-figure{margin:0}
-figure video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;border:1px solid var(--line);display:block}
-figcaption{color:var(--muted);font-size:13px;margin-top:6px}
-dl.spec{display:grid;grid-template-columns:190px 1fr;gap:8px 14px;margin:20px 0 0}
-@media (max-width:620px){dl.spec{grid-template-columns:1fr} dl.spec dd{margin-bottom:6px}}
-dl.spec dt{color:var(--muted);font-size:13.5px;padding-top:2px}
-dl.spec dd{margin:0}
+.mny{font-family:var(--mono);color:var(--ok);white-space:nowrap}.mny.neg{color:var(--warn)}
 sup{color:var(--muted)}
-.tcbig{font:700 18px/1 var(--mono);color:var(--accent)}
-.todo{margin:16px 0 0;padding:14px 16px;border-left:3px solid var(--warn);background:#1f1714;border-radius:0 8px 8px 0}
-.todo b{color:var(--warn)}
-.todo.ok{border-left-color:var(--ok);background:#141c17} .todo.ok b{color:var(--ok)}
-.copy{margin-left:6px;font:600 12px/1 -apple-system,sans-serif;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 7px;cursor:pointer}
-.copy:hover{color:var(--text);border-color:#4a5058}
-.dl{margin-left:8px;font-size:14px}
+button{font:inherit;cursor:pointer}
+/* all at once */
+.gbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 16px}
+.gbar .pa{background:transparent;border:1px solid var(--accent);color:var(--accent);border-radius:8px;padding:8px 14px;font-weight:600;font-size:15px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{background:var(--panel2);border:0;color:var(--muted);padding:8px 14px;font-weight:600;font-size:15px}.seg button[aria-pressed=true]{background:var(--accent);color:#111}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.tile{margin:0}.tv{display:block;width:100%;padding:0;margin:0;border:0;background:none;border-radius:8px;overflow:hidden}
+.tile video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;border:1px solid var(--line)}
+.tile figcaption{font-size:14.5px;line-height:1.4;margin-top:7px;color:var(--muted)}.tile figcaption b{color:var(--text);font-variant-numeric:tabular-nums;margin-right:3px}
+.tile .mny{font-size:13px;margin-left:4px}
+.chip{display:inline-block;margin-left:8px;font:700 11px/1 var(--mono);letter-spacing:.03em;padding:4px 6px;border-radius:5px;vertical-align:1px;text-transform:uppercase}.chip.u{background:var(--accent);color:#111}.chip.w{border:1px solid var(--warn);color:var(--warn)}
+/* timeline */
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 10px;padding:0;list-style:none;font-size:14px;color:var(--muted)}.key li{display:flex;align-items:center;gap:8px}
+.key i{width:8px;height:16px;border-radius:2px;background:var(--c);flex:none}.key .s{width:22px;height:0;border-top:2px solid var(--ok);border-radius:0}
+.tl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 25px 10px;overflow-x:auto}
+.tr{position:relative;width:1080px;height:296px}
+.tk{position:absolute;top:0;bottom:24px;border-left:1px solid var(--line)}.tk span{position:absolute;bottom:-22px;left:0;transform:translateX(-50%);font:12px/1 var(--mono);color:var(--muted);white-space:nowrap}.tk:first-child span{transform:none}
+.rl{position:absolute;left:0;font:600 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#6d747c;background:var(--panel);padding:0 6px 0 0}
+.ex{position:absolute;top:30px;height:22px;background:var(--muted);border-radius:3px}
+.lb{position:absolute;font-size:12.5px;line-height:15px;white-space:nowrap;color:var(--muted)}.ex-l{top:56px}.ex-l.r{transform:translateX(calc(-100% + 6px))}
+.gap{position:absolute;top:96px;height:12px}.gap::before{content:"";position:absolute;left:2px;right:2px;top:5px;border-top:2px solid var(--ok);opacity:.7}.gap::after{content:"";position:absolute;left:2px;right:2px;top:0;height:12px;border:solid var(--ok);border-width:0 2px;opacity:.7}
+.gl{position:absolute;top:92px;transform:translateX(-50%);background:var(--panel);padding:0 4px;font:600 12px/20px var(--mono);color:var(--ok);white-space:nowrap;z-index:1}.gl.lo{top:110px;background:none}.gl.tight{color:var(--warn)}
+.mk{position:absolute;top:126px;height:34px;width:16px;transform:translateX(-50%);display:block}.mk i{display:block;margin:0 auto;width:6px;height:34px;border-radius:3px;background:var(--accent)}.mk.warn i{background:var(--warn)}.mk:hover i,.mk:focus-visible i{filter:brightness(1.25);transform:scaleX(1.4)}
+.ml{position:absolute;top:176px;transform:translateX(-50%);text-align:center;font-size:12.5px;line-height:15px;white-space:nowrap;color:var(--muted)}.ml b{display:block;color:var(--text);font:700 12.5px/16px var(--mono)}
+svg.lead{position:absolute;left:0;top:0;width:1080px;height:296px;pointer-events:none;stroke:#565c63;stroke-width:1}
+.lt{position:absolute;top:232px;width:5px;height:14px;border-radius:2px;background:#565c63;transform:translateX(-50%)}.lt-l{top:249px;transform:translateX(-50%);font-family:var(--mono);font-size:11.5px}.lt-l.r{transform:translateX(-100%)}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--text);color:#111;font-size:14px;line-height:1.35;padding:7px 11px;border-radius:8px;max-width:280px;opacity:0;transition:opacity .1s}
+/* cards */
+.card{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(18px,2.6vw,30px);padding:26px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+.card:first-of-type{border-top:0;padding-top:6px}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;border:1px solid var(--line)}
+.cap{color:var(--muted);font-size:13.5px;margin:7px 0 0}
+.lk{background:none;border:0;padding:0;color:var(--text);text-decoration:underline;text-underline-offset:3px;font-size:13.5px}
+h3{font-size:21px;line-height:1.25;margin:0 0 8px}h3 .t{display:block;color:var(--accent);font:700 30px/1.15 var(--mono)}
+.body p{margin:0 0 12px}
+.space{display:flex;align-items:stretch;gap:4px;margin:16px 0 14px;font-size:13.5px;line-height:1.3}.sp{flex-basis:96px;min-width:0;border-top:4px solid rgba(94,224,138,.55);padding-top:7px;color:var(--muted)}.sp b{display:block;color:var(--ok);font-size:14.5px}.sp.r{text-align:right}
+.now{width:8px;flex:none;height:22px;margin-top:-9px;border-radius:3px;background:var(--accent)}.now.warn{background:var(--warn)}
+dl{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 12px}dl div{min-width:0}dt{font-size:13px;color:var(--muted)}dd{margin:0;font-weight:650;font-size:16.5px;font-variant-numeric:tabular-nums}dd.tc{font-family:var(--mono);color:var(--accent)}dd .mny{font-size:14px;font-weight:600}
+.aft{font-size:14.5px}.aft span{display:block;font-size:13px;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:4px 0 0}
+.copy{font:600 13px/1 -apple-system,sans-serif;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:7px 9px}.copy:hover{color:var(--text);border-color:#4a5058}
+.wav{font-size:14px;color:var(--muted)}a.wav{color:var(--text)}
+.todo{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--warn);background:#1f1714;border-radius:0 8px 8px 0;font-size:15px}.todo b{color:var(--warn)}
+.todo.ok{border-left-color:var(--ok);background:#141c17}.todo.ok b{color:var(--ok)}
+.note{font-size:14px;color:var(--muted);margin:12px 0 0!important}.note b{color:var(--text);font-weight:600}
+/* bottom sections */
+ol.steps{margin:0;padding-left:22px}ol.steps li{margin:6px 0}
 .sound{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
-@media (max-width:820px){.sound{grid-template-columns:1fr}}
-.sound img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
-audio{width:100%;margin:6px 0 10px}
+.sound img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}audio{width:100%;margin:6px 0 10px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media (max-width:820px){.cols{grid-template-columns:1fr}}
 .col h3{font-size:15px;margin:0 0 8px;color:var(--muted);font-weight:600}
-ul.later{list-style:none;margin:0;padding:0}
-ul.later li{padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
-ul.later .t{font:600 13px/1.7 var(--mono);color:var(--accent);min-width:46px}
+ul.later{list-style:none;margin:0;padding:0}ul.later li{padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}ul.later .t{font:600 13px/1.7 var(--mono);color:var(--accent);min-width:46px}
 footer{color:var(--muted);font-size:13px;margin-top:50px}
+dialog{border:0;padding:0;background:none;width:min(1100px,94vw);margin:auto}dialog::backdrop{background:rgba(6,6,8,.88)}dialog form{text-align:right;margin-bottom:8px}dialog form button{background:none;border:0;color:#fff;text-decoration:underline;font-size:16px;padding:6px 0}dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px}
+:target h3 .t{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+@media(max-width:820px){.card,.sound,.cols{grid-template-columns:1fr}.tl{padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body><div class="wrap">
-<header>
-<span class="tag">STOKES TWINS · GTA6 TRAPPED · MONEY LADDERS · 17 DEC 2026</span>
-<h1>Money ladders: where each one goes</h1>
-<p>Seven ladders that rank the players by money, each at a moment when the game shows someone’s money on screen. Each is a transparent 1920×1080 layer at 29.97 fps with the ka-ching built in, and goes in at an exact timecode.</p>
-<p>The cut doesn’t have the money-making footage yet, so this is a first pass: the amounts are the real ones the game shows, and anyone whose money hasn’t been on screen yet shows $0. Each row is a face, a name and that player’s total, with no bar. The player whose money changes gets a plate and a +$ pop, and the total counts up as it lands. Every ladder uses the same size and position. Each section plays the ladder on its own and in the current cut, with the amounts, the file and anything else on screen.</p>
+<span class="tag">STOKES TWINS · GTA6 TRAPPED · MONEY LADDERS · 18 DEC 2026</span>
+<h1><svg role="img" aria-label="Money ladders" viewBox="-60 -900 8610 960"><path d="M187 -489Q202 -389 220 -295Q239 -201 259 -129Q264 -112 268 -101Q273 -90 279 -82Q285 -75 293 -70Q301 -66 312 -62Q342 -52 382 -44Q395 -41 403 -42Q411 -42 416 -45Q421 -48 424 -54Q428 -61 433 -72Q449 -107 476 -160Q502 -212 534 -271Q565 -330 598 -391Q632 -452 662 -504Q645 -445 630 -382Q616 -319 604 -262Q592 -204 583 -156Q574 -109 570 -79Q565 -54 572 -39Q580 -24 603 -13Q621 -3 645 4Q669 11 692 16Q718 22 727 14Q736 6 743 -12Q751 -47 765 -100Q779 -153 796 -216Q814 -279 834 -348Q853 -417 872 -484Q892 -551 911 -612Q930 -673 945 -720Q956 -753 948 -772Q941 -790 912 -804Q868 -824 822 -839Q777 -854 736 -865Q701 -875 678 -873Q656 -871 638 -856Q620 -840 603 -810Q586 -781 563 -735Q540 -695 516 -650Q491 -605 468 -560Q445 -515 424 -472Q402 -429 386 -393Q370 -496 361 -555Q352 -614 348 -646Q343 -678 342 -690Q340 -703 340 -712Q336 -731 332 -746Q329 -761 321 -774Q313 -786 299 -796Q285 -807 261 -816Q223 -830 186 -840Q148 -850 94 -858Q59 -863 42 -854Q26 -846 17 -812Q8 -765 -2 -704Q-11 -642 -20 -573Q-30 -504 -38 -433Q-46 -362 -52 -296Q-59 -230 -62 -174Q-66 -117 -66 -78Q-68 -52 -59 -38Q-50 -24 -25 -12Q-5 -2 18 6Q42 13 65 18Q89 23 98 18Q107 12 111 -6Q115 -49 122 -104Q130 -159 140 -222Q150 -285 162 -353Q174 -421 187 -489ZM1465 -790Q1431 -817 1380 -836Q1328 -855 1271 -864Q1227 -871 1178 -857Q1130 -843 1095 -816Q1043 -771 1004 -714Q964 -658 937 -595Q910 -532 896 -466Q882 -399 881 -335Q880 -271 892 -213Q904 -155 928 -109Q943 -81 969 -59Q995 -37 1022 -23Q1055 -6 1095 2Q1135 11 1173 15Q1230 21 1274 10Q1318 0 1358 -31Q1417 -83 1458 -158Q1498 -233 1522 -318Q1545 -402 1551 -488Q1557 -573 1546 -646Q1538 -690 1520 -724Q1503 -759 1465 -790ZM1304 -690Q1324 -684 1334 -648Q1343 -613 1343 -563Q1343 -514 1335 -458Q1327 -401 1314 -354Q1299 -297 1278 -248Q1258 -200 1235 -167Q1212 -134 1189 -118Q1166 -102 1145 -109Q1122 -116 1110 -147Q1098 -178 1096 -222Q1094 -265 1100 -316Q1106 -366 1120 -413Q1134 -461 1156 -512Q1179 -564 1205 -606Q1231 -648 1257 -672Q1283 -697 1304 -690ZM2010 -327Q1999 -378 1988 -434Q1977 -489 1967 -542Q1957 -594 1949 -639Q1941 -684 1936 -713Q1930 -751 1917 -770Q1904 -790 1873 -803Q1835 -821 1800 -832Q1765 -843 1728 -854Q1697 -862 1679 -854Q1661 -847 1654 -817Q1643 -765 1632 -698Q1620 -631 1609 -559Q1598 -487 1588 -414Q1579 -342 1572 -278Q1564 -215 1560 -165Q1555 -115 1553 -88Q1551 -62 1558 -48Q1566 -33 1588 -22Q1611 -8 1636 -2Q1660 5 1684 11Q1710 18 1719 14Q1728 9 1732 -8Q1737 -44 1746 -92Q1754 -141 1764 -198Q1775 -254 1786 -316Q1798 -378 1809 -440Q1822 -388 1837 -336Q1852 -285 1867 -238Q1882 -190 1896 -149Q1911 -108 1925 -77Q1943 -34 1987 -17Q2035 0 2081 9Q2135 21 2141 -17Q2157 -87 2180 -180Q2202 -272 2226 -369Q2251 -466 2276 -560Q2301 -654 2324 -728Q2332 -754 2328 -772Q2325 -791 2296 -809Q2279 -820 2266 -827Q2253 -834 2242 -839Q2230 -844 2218 -847Q2206 -850 2191 -854Q2159 -862 2142 -855Q2126 -848 2118 -819Q2089 -712 2060 -585Q2030 -458 2010 -327ZM2361 -798 2266 -133Q2264 -106 2274 -87Q2283 -68 2300 -54Q2321 -36 2336 -24Q2352 -13 2369 -2Q2384 8 2404 14Q2425 19 2465 9Q2525 -2 2591 -15Q2657 -28 2721 -40Q2748 -45 2753 -52Q2758 -60 2753 -80Q2745 -98 2738 -116Q2732 -133 2720 -153Q2709 -171 2694 -177Q2678 -183 2650 -181Q2600 -178 2558 -173Q2515 -168 2468 -160Q2476 -188 2483 -216Q2490 -245 2498 -277Q2556 -289 2618 -299Q2681 -309 2741 -320Q2769 -326 2776 -334Q2782 -342 2774 -365Q2769 -385 2762 -404Q2756 -424 2744 -444Q2733 -464 2717 -470Q2701 -476 2673 -475Q2639 -474 2609 -472Q2579 -470 2549 -466Q2565 -519 2578 -568Q2591 -616 2606 -661Q2677 -671 2741 -678Q2805 -685 2865 -692Q2894 -696 2902 -705Q2910 -714 2906 -740Q2901 -763 2896 -782Q2891 -802 2878 -826Q2862 -871 2805 -870Q2745 -868 2684 -860Q2624 -853 2566 -843Q2509 -833 2456 -821Q2404 -809 2361 -798ZM3541 -714Q3548 -730 3552 -742Q3556 -753 3556 -763Q3555 -773 3550 -782Q3545 -792 3536 -803Q3520 -818 3498 -837Q3475 -856 3452 -868Q3429 -879 3409 -878Q3389 -876 3380 -851Q3328 -758 3276 -668Q3224 -578 3170 -492Q3143 -578 3118 -655Q3093 -732 3070 -792Q3054 -824 3040 -840Q3027 -855 2997 -862Q2967 -869 2938 -868Q2910 -866 2879 -864Q2853 -859 2848 -850Q2842 -840 2853 -813Q2871 -757 2894 -692Q2916 -628 2940 -560Q2964 -493 2988 -426Q3012 -359 3033 -299Q3021 -230 3015 -174Q3009 -117 3002 -74Q3000 -48 3007 -34Q3014 -21 3036 -7Q3058 2 3084 10Q3110 19 3134 25Q3160 31 3169 27Q3178 23 3183 3Q3194 -51 3206 -108Q3218 -166 3235 -233Q3279 -296 3326 -365Q3373 -434 3415 -499Q3457 -564 3490 -620Q3524 -676 3541 -714ZM4292 -41Q4323 -47 4326 -54Q4330 -61 4323 -82Q4319 -99 4312 -118Q4304 -136 4292 -154Q4280 -173 4266 -178Q4251 -184 4223 -182Q4176 -179 4136 -175Q4096 -171 4050 -163Q4066 -232 4084 -308Q4103 -383 4124 -459Q4144 -535 4164 -607Q4185 -679 4205 -739Q4214 -765 4208 -779Q4201 -793 4175 -812Q4148 -830 4112 -844Q4076 -859 4045 -867Q4014 -876 3998 -870Q3983 -865 3973 -836Q3959 -785 3944 -724Q3930 -663 3916 -597Q3902 -531 3890 -464Q3878 -398 3868 -336Q3858 -274 3851 -220Q3844 -167 3841 -128Q3837 -103 3846 -86Q3855 -68 3872 -54Q3895 -36 3909 -24Q3923 -13 3940 -2Q3947 3 3954 7Q3962 11 3973 14Q3984 16 3999 15Q4014 14 4036 8Q4096 -4 4162 -16Q4229 -29 4292 -41ZM4858 -189Q4861 -148 4864 -114Q4867 -79 4871 -50Q4875 -22 4884 -11Q4894 0 4918 7Q4941 15 4963 16Q4985 18 5011 18Q5037 18 5044 11Q5052 4 5052 -14Q5051 -100 5052 -200Q5052 -301 5054 -401Q5056 -501 5060 -593Q5064 -685 5070 -756Q5073 -785 5064 -803Q5056 -821 5025 -832Q5002 -838 4980 -845Q4957 -852 4930 -858Q4904 -864 4872 -868Q4840 -873 4799 -875Q4752 -879 4728 -862Q4704 -845 4689 -818Q4647 -743 4600 -646Q4554 -550 4510 -451Q4465 -352 4426 -259Q4388 -166 4364 -97Q4358 -76 4358 -64Q4359 -51 4364 -43Q4369 -35 4378 -30Q4387 -24 4399 -16Q4415 -8 4430 -2Q4446 5 4459 10Q4482 18 4494 15Q4505 12 4513 -5Q4527 -37 4542 -70Q4557 -104 4577 -143Q4634 -158 4708 -168Q4783 -179 4858 -189ZM4667 -329Q4714 -424 4760 -512Q4807 -601 4847 -674Q4845 -594 4846 -512Q4847 -431 4849 -349Q4803 -346 4758 -341Q4712 -336 4667 -329ZM5175 -792 5117 -157Q5114 -132 5116 -116Q5118 -100 5124 -89Q5131 -78 5140 -70Q5149 -61 5159 -52Q5186 -32 5207 -18Q5228 -5 5256 9Q5312 36 5363 18Q5463 -10 5542 -57Q5621 -104 5678 -163Q5736 -222 5772 -289Q5808 -356 5822 -424Q5837 -491 5830 -555Q5823 -619 5795 -673Q5762 -741 5714 -782Q5666 -823 5610 -844Q5553 -864 5492 -866Q5432 -869 5374 -860Q5316 -850 5264 -832Q5213 -813 5175 -792ZM5309 -139Q5334 -269 5361 -396Q5388 -524 5423 -655Q5488 -676 5533 -659Q5578 -642 5596 -608Q5614 -574 5610 -513Q5607 -469 5589 -418Q5571 -367 5535 -316Q5499 -265 5443 -218Q5387 -172 5309 -139ZM5908 -792 5850 -157Q5847 -132 5849 -116Q5851 -100 5858 -89Q5864 -78 5873 -70Q5882 -61 5892 -52Q5919 -32 5940 -18Q5961 -5 5989 9Q6045 36 6096 18Q6196 -10 6275 -57Q6354 -104 6412 -163Q6469 -222 6505 -289Q6541 -356 6556 -424Q6570 -491 6563 -555Q6556 -619 6528 -673Q6495 -741 6447 -782Q6399 -823 6342 -844Q6286 -864 6226 -866Q6165 -869 6107 -860Q6049 -850 5998 -832Q5946 -813 5908 -792ZM6042 -139Q6067 -269 6094 -396Q6121 -524 6156 -655Q6221 -676 6266 -659Q6311 -642 6329 -608Q6347 -574 6343 -513Q6340 -469 6322 -418Q6304 -367 6268 -316Q6232 -265 6176 -218Q6120 -172 6042 -139ZM6666 -798 6571 -133Q6569 -106 6578 -87Q6588 -68 6605 -54Q6626 -36 6642 -24Q6657 -13 6674 -2Q6689 8 6710 14Q6730 19 6770 9Q6830 -2 6896 -15Q6962 -28 7026 -40Q7053 -45 7058 -52Q7063 -60 7058 -80Q7050 -98 7044 -116Q7037 -133 7025 -153Q7014 -171 6998 -177Q6983 -183 6955 -181Q6905 -178 6862 -173Q6820 -168 6773 -160Q6781 -188 6788 -216Q6795 -245 6803 -277Q6861 -289 6924 -299Q6986 -309 7046 -320Q7074 -326 7080 -334Q7087 -342 7079 -365Q7074 -385 7068 -404Q7061 -424 7049 -444Q7038 -464 7022 -470Q7006 -476 6978 -475Q6944 -474 6914 -472Q6884 -470 6854 -466Q6870 -519 6883 -568Q6896 -616 6911 -661Q6982 -671 7046 -678Q7110 -685 7170 -692Q7199 -696 7207 -705Q7215 -714 7211 -740Q7206 -763 7201 -782Q7196 -802 7183 -826Q7167 -871 7110 -870Q7050 -868 6990 -860Q6929 -853 6872 -843Q6814 -833 6762 -821Q6709 -809 6666 -798ZM7383 -234Q7409 -202 7441 -170Q7473 -139 7505 -110Q7537 -81 7567 -57Q7597 -33 7620 -17Q7655 4 7682 6Q7708 9 7730 3Q7748 0 7760 -2Q7773 -5 7791 -19Q7806 -30 7808 -40Q7810 -50 7790 -67Q7765 -87 7736 -114Q7708 -141 7679 -170Q7650 -199 7622 -228Q7595 -257 7572 -283Q7684 -333 7764 -391Q7845 -449 7880 -518Q7903 -561 7890 -628Q7874 -691 7846 -734Q7817 -778 7782 -816Q7738 -859 7680 -868Q7621 -878 7556 -866Q7490 -855 7422 -828Q7355 -801 7293 -773Q7280 -766 7268 -738Q7256 -709 7246 -666Q7236 -622 7227 -568Q7218 -513 7210 -455Q7203 -397 7196 -339Q7190 -281 7185 -230Q7180 -180 7176 -140Q7173 -100 7171 -79Q7169 -53 7176 -38Q7183 -22 7202 -11Q7221 -1 7242 3Q7263 7 7290 14Q7313 19 7322 14Q7330 9 7335 -7Q7346 -61 7358 -117Q7369 -173 7383 -234ZM7490 -640Q7529 -659 7564 -666Q7599 -673 7628 -673Q7687 -673 7699 -645Q7705 -628 7689 -597Q7673 -566 7637 -532Q7601 -497 7548 -464Q7494 -430 7425 -407Q7444 -473 7459 -531Q7474 -589 7490 -640ZM7846 -202Q7825 -192 7827 -173Q7829 -153 7873 -116Q7954 -40 8030 -9Q8107 22 8188 20Q8248 19 8291 5Q8334 -9 8364 -30Q8394 -51 8412 -76Q8430 -100 8440 -121Q8456 -151 8450 -177Q8445 -203 8424 -226Q8404 -250 8372 -272Q8341 -295 8306 -318Q8270 -341 8234 -366Q8198 -390 8169 -418Q8146 -439 8140 -466Q8134 -492 8139 -520Q8144 -547 8158 -574Q8172 -601 8190 -624Q8209 -648 8230 -666Q8250 -685 8267 -694Q8286 -708 8294 -706Q8303 -703 8304 -690Q8306 -678 8302 -657Q8298 -636 8292 -612Q8287 -589 8282 -566Q8276 -543 8274 -525Q8263 -439 8400 -393Q8425 -382 8438 -388Q8450 -393 8462 -413Q8473 -434 8484 -465Q8494 -496 8504 -530Q8513 -564 8520 -597Q8527 -630 8531 -656Q8531 -671 8530 -688Q8530 -706 8526 -724Q8521 -742 8510 -761Q8499 -780 8479 -799Q8448 -827 8402 -851Q8357 -875 8312 -891Q8282 -900 8254 -902Q8226 -903 8202 -899Q8178 -895 8159 -886Q8140 -878 8128 -869Q8091 -846 8056 -814Q8020 -781 7990 -744Q7961 -706 7940 -666Q7918 -626 7909 -590Q7896 -549 7897 -512Q7898 -475 7910 -442Q7922 -409 7944 -380Q7965 -352 7993 -330Q8018 -309 8049 -288Q8080 -268 8111 -249Q8142 -230 8170 -212Q8197 -194 8216 -179Q8234 -164 8240 -152Q8247 -141 8235 -133Q8207 -110 8144 -125Q8081 -140 7996 -193Q7981 -203 7962 -208Q7944 -214 7924 -215Q7904 -216 7884 -213Q7864 -210 7846 -202Z"/></svg></h1>
+<p class="lead">Seven ladders that rank the players by money, each where the game shows someone’s money on screen. 4 are ready to drop in. Check the other 3 first.</p>
+<p class="sub">Each row is a face, a name and that player’s total. The player whose money changes gets a plate and a +$ pop, and the total counts up with the ka-ching. The cut doesn’t have the money-making footage yet, so anyone whose money hasn’t been on screen shows $0.</p>
 <div class="btns"><a class="btn main" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/money-ladders-all-7.zip">Download all 7 <small>ProRes + WAVs · 110 MB</small></a><a class="btn" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/kaching.wav">The ka-ching on its own <small>WAV</small></a></div>
-</header>
 
-<h2>Before you start</h2>
+<h2>All 7 side by side</h2><p>Every ladder playing together so you can compare them. Select one to watch it bigger with sound.</p>
+<div class="gbar"><button class="pa" id="pa">Pause all</button><div class="seg" role="group" aria-label="What to show"><button aria-pressed="true" data-look="a">On the footage</button><button aria-pressed="false" data-look="b">Graphic on its own</button></div></div>
+<div class="grid" id="grid"><figure class="tile"><button class="tv" data-v="01" aria-label="Play 4:51 larger, with sound"><video muted loop playsinline preload="metadata" poster="media/g/01.jpg" data-a="media/g/01.mp4" data-b="media/g/01g.mp4" data-pa="media/g/01.jpg" data-pb="media/g/01g.jpg" src="media/g/01.mp4"></video></button>
+<figcaption><b>4:51</b> Tanner climbs from 2nd to 1st <span class="mny">+$2,746</span><span class="chip u">Drop in</span></figcaption></figure><figure class="tile"><button class="tv" data-v="02" aria-label="Play 11:47 larger, with sound"><video muted loop playsinline preload="metadata" poster="media/g/02.jpg" data-a="media/g/02.mp4" data-b="media/g/02g.mp4" data-pa="media/g/02.jpg" data-pb="media/g/02g.jpg" src="media/g/02.mp4"></video></button>
+<figcaption><b>11:47</b> Tanner stays 1st <span class="mny">+$5,014</span><span class="chip u">Drop in</span></figcaption></figure><figure class="tile"><button class="tv" data-v="03" aria-label="Play 12:28 larger, with sound"><video muted loop playsinline preload="metadata" poster="media/g/03.jpg" data-a="media/g/03.mp4" data-b="media/g/03g.mp4" data-pa="media/g/03.jpg" data-pb="media/g/03g.jpg" src="media/g/03.mp4"></video></button>
+<figcaption><b>12:28</b> Alan climbs from 3rd to 2nd <span class="mny">+$36</span><span class="chip w">Check first</span></figcaption></figure><figure class="tile"><button class="tv" data-v="04" aria-label="Play 22:05 larger, with sound"><video muted loop playsinline preload="metadata" poster="media/g/04.jpg" data-a="media/g/04.mp4" data-b="media/g/04g.mp4" data-pa="media/g/04.jpg" data-pb="media/g/04g.jpg" src="media/g/04.mp4"></video></button>
+<figcaption><b>22:05</b> Alan climbs from 2nd to 1st <span class="mny">+$9,964</span><span class="chip u">Drop in</span></figcaption></figure><figure class="tile"><button class="tv" data-v="05" aria-label="Play 22:47 larger, with sound"><video muted loop playsinline preload="metadata" poster="media/g/05.jpg" data-a="media/g/05.mp4" data-b="media/g/05g.mp4" data-pa="media/g/05.jpg" data-pb="media/g/05g.jpg" src="media/g/05.mp4"></video></button>
+<figcaption><b>22:47</b> Alex stays 3rd <span class="mny">+$1,579</span><span class="chip u">Drop in</span></figcaption></figure><figure class="tile"><button class="tv" data-v="06" aria-label="Play 22:59 larger, with sound"><video muted loop playsinline preload="metadata" poster="media/g/06.jpg" data-a="media/g/06.mp4" data-b="media/g/06g.mp4" data-pa="media/g/06.jpg" data-pb="media/g/06g.jpg" src="media/g/06.mp4"></video></button>
+<figcaption><b>22:59</b> Alex stays 3rd <span class="mny neg">−$700</span><span class="chip w">Check first</span></figcaption></figure><figure class="tile"><button class="tv" data-v="07" aria-label="Play 31:15 larger, with sound"><video muted loop playsinline preload="metadata" poster="media/g/07.jpg" data-a="media/g/07.mp4" data-b="media/g/07g.mp4" data-pa="media/g/07.jpg" data-pb="media/g/07g.jpg" src="media/g/07.mp4"></video></button>
+<figcaption><b>31:15</b> Tanner climbs from 2nd to 1st <span class="mny">+$28,210</span><span class="chip w">Check first</span></figcaption></figure></div>
+
+<h2>Where they go</h2><p>Green lines show how much time is clear between each ladder and the next thing on screen. Select a marker to jump to that ladder.</p>
+<ul class="key"><li><i style="--c:var(--muted)"></i>Card or standings already in the cut</li><li><i style="--c:var(--accent)"></i>Ready to drop in</li><li><i style="--c:var(--warn)"></i>Check first</li><li><i class="s"></i>Clear time</li><li><i style="--c:#565c63;width:5px;height:12px"></i>Money talked about, no amount on screen yet</li></ul>
+<div class="tl" tabindex="0" role="region" aria-label="Video timeline, 0:00 to 31:27"><div class="tr"><div class="tk" style="left:0.0px"><span>0:00</span></div><div class="tk" style="left:171.7px"><span>5:00</span></div><div class="tk" style="left:343.4px"><span>10:00</span></div><div class="tk" style="left:515.1px"><span>15:00</span></div><div class="tk" style="left:686.8px"><span>20:00</span></div><div class="tk" style="left:858.6px"><span>25:00</span></div><div class="tk" style="left:1030.3px"><span>30:00</span></div>
+<span class="rl" style="top:8px">In the cut</span><span class="rl" style="top:80px">Clear time</span><span class="rl" style="top:210px">Later</span>
+<div class="ex" style="left:153.6px;width:5.0px" title="4:28 the Challenge 1 placings"></div><span class="lb ex-l" style="left:153.6px">Placings</span><div class="ex" style="left:373.2px;width:5.0px" title="10:52 Logan’s elimination card"></div><span class="lb ex-l" style="left:373.2px">Logan out</span><div class="ex" style="left:737.9px;width:5.0px" title="21:29 Kat’s elimination card"></div><span class="lb ex-l" style="left:737.9px">Kat out</span><div class="ex" style="left:958.7px;width:5.0px" title="27:55 the Chapter 2 and 3 shot lists"></div><span class="lb ex-l r" style="left:958.7px">Ch 2–3 shot lists</span><div class="ex" style="left:1075.4px;width:5.0px" title="31:18 the Chapter 4 shot list"></div><span class="lb ex-l r" style="left:1075.4px">Ch 4 shot list</span><div class="gap" style="left:157.5px;width:9.1px"></div><span class="gl tight" style="left:162.0px">16 s</span><div class="gap" style="left:168.3px;width:204.9px"></div><span class="gl" style="left:270.7px">6 min</span><div class="gap" style="left:373.9px;width:30.7px"></div><span class="gl" style="left:389.3px">54 s</span><div class="gap" style="left:406.3px;width:21.6px"></div><span class="gl lo" style="left:417.1px">38 s</span><div class="gap" style="left:429.6px;width:308.3px"></div><span class="gl" style="left:583.8px">9 min</span><div class="gap" style="left:738.5px;width:19.8px"></div><span class="gl" style="left:748.4px">35 s</span><div class="gap" style="left:760.0px;width:22.5px"></div><span class="gl lo" style="left:771.3px">39 s</span><div class="gap" style="left:784.2px;width:5.2px"></div><span class="gl tight" style="left:787.3px">9 s</span><div class="gap" style="left:791.1px;width:167.7px"></div><span class="gl" style="left:874.9px">5 min</span><div class="gap" style="left:963.2px;width:109.9px"></div><span class="gl" style="left:1018.2px">3 min</span><div class="gap" style="left:1074.8px;width:1.0px"></div><span class="gl tight" style="left:1075.1px">1 s</span><svg class="lead" aria-hidden="true"><line x1="405.5" y1="160" x2="392.1" y2="174"/><line x1="428.8" y1="160" x2="442.1" y2="174"/><line x1="759.2" y1="160" x2="727.6" y2="174"/><line x1="783.3" y1="160" x2="777.6" y2="174"/><line x1="790.2" y1="160" x2="827.6" y2="174"/><line x1="1074.0" y1="160" x2="1056.0" y2="174"/></svg><a class="mk" href="#m01" data-tip="4:51 Tanner climbs from 2nd to 1st (+$2,746). 16 s clear before, 6 min clear after" aria-label="4:51 Tanner climbs from 2nd to 1st (+$2,746). 16 s clear before, 6 min clear after" style="left:167.4px"><i></i></a><span class="ml" style="left:167.4px"><b>4:51</b>Tanner</span><a class="mk" href="#m02" data-tip="11:47 Tanner stays 1st (+$5,014). 54 s clear before, 38 s clear after" aria-label="11:47 Tanner stays 1st (+$5,014). 54 s clear before, 38 s clear after" style="left:405.5px"><i></i></a><span class="ml" style="left:392.1px"><b>11:47</b>Tanner</span><a class="mk warn" href="#m03" data-tip="12:28 Alan climbs from 3rd to 2nd (+$36). 38 s clear before, 9 min clear after" aria-label="12:28 Alan climbs from 3rd to 2nd (+$36). 38 s clear before, 9 min clear after" style="left:428.8px"><i></i></a><span class="ml" style="left:442.1px"><b>12:28</b>Alan</span><a class="mk" href="#m04" data-tip="22:05 Alan climbs from 2nd to 1st (+$9,964). 35 s clear before, 39 s clear after" aria-label="22:05 Alan climbs from 2nd to 1st (+$9,964). 35 s clear before, 39 s clear after" style="left:759.2px"><i></i></a><span class="ml" style="left:727.6px"><b>22:05</b>Alan</span><a class="mk" href="#m05" data-tip="22:47 Alex stays 3rd (+$1,579). 39 s clear before, 9 s clear after" aria-label="22:47 Alex stays 3rd (+$1,579). 39 s clear before, 9 s clear after" style="left:783.3px"><i></i></a><span class="ml" style="left:777.6px"><b>22:47</b>Alex</span><a class="mk warn" href="#m06" data-tip="22:59 Alex stays 3rd (−$700). 9 s clear before, 5 min clear after" aria-label="22:59 Alex stays 3rd (−$700). 9 s clear before, 5 min clear after" style="left:790.2px"><i></i></a><span class="ml" style="left:827.6px"><b>22:59</b>Alex</span><a class="mk warn" href="#m07" data-tip="31:15 Tanner climbs from 2nd to 1st (+$28,210). 3 min clear before, 1 s clear after" aria-label="31:15 Tanner climbs from 2nd to 1st (+$28,210). 3 min clear before, 1 s clear after" style="left:1074.0px"><i></i></a><span class="ml" style="left:1056.0px"><b>31:15</b>Tanner</span><div class="lt" style="left:119.1px" title="3:28"></div><div class="lt" style="left:127.1px" title="3:42"></div><div class="lt" style="left:171.7px" title="5:00"></div><div class="lt" style="left:213.5px" title="6:13"></div><div class="lt" style="left:665.1px" title="19:22"></div><span class="lb lt-l r" style="left:131.1px">3:28, 3:42</span><span class="lb lt-l" style="left:171.7px">5:00</span><span class="lb lt-l" style="left:213.5px">6:13</span><span class="lb lt-l" style="left:665.1px">19:22</span></div></div><div id="tip" aria-hidden="true"></div>
+
+<h2>Ready to drop in</h2><p>The previews are the finished layers on the current cut, with the ka-ching.</p>
+<article class="card" id="m01"><div class="vid"><video controls preload="metadata" playsinline poster="media/n01_context.jpg?2" src="media/n01_context.mp4?2" aria-label="Preview of Tanner climbs from 2nd to 1st at 4:51"></video>
+<p class="cap">On the current cut with sound, ¾ s either side. <button class="lk" data-v="01" data-k="b">Watch the graphic on its own</button></p></div>
+<div class="body"><h3><span class="t">4:51</span>Tanner climbs from 2nd to 1st</h3><p>Tanner’s bank shows $2,746 as he walks off the deck. It’s the first money anyone has on screen, so he goes top.</p>
+<div class="space" role="img" aria-label="16 s clear after the Challenge 1 placings, 6 min clear before Logan’s elimination card"><div class="sp" style="flex-grow:16"><b>16 s clear</b><span>since the Challenge 1 placings</span></div><div class="now"></div><div class="sp r" style="flex-grow:70"><b>6 min clear</b><span>until Logan’s elimination card</span></div></div>
+<dl><div><dt>Start at</dt><dd class="tc">00:04:51;02</dd></div><div><dt>Length</dt><dd>2.9 s</dd></div><div><dt>Tanner’s money</dt><dd>$0 → $2,746 <span class="mny">+$2,746</span></dd></div></dl>
+<p class="aft"><span>Ladder after</span><b>Tanner $2,746</b> · Shawn $0<sup>*</sup> · Alan $0<sup>*</sup> · Logan $0<sup>*</sup> · Alex $0<sup>*</sup> · Kat $0<sup>*</sup></p>
+<div class="acts"><a class="btn main" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML01_TANNER_4m51s_2nd-to-1st.mov">Download this layer <small>24 MB</small></a><button class="copy" data-name="ML01_TANNER_4m51s_2nd-to-1st.mov">Copy file name</button><a class="wav" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML01_TANNER_4m51s_2nd-to-1st.wav">Sound as WAV</a></div>
+<div class="todo ok"><b>Check:</b> Shawn, Alan, Logan, Alex and Kat show $0 because their money hasn’t been on screen yet. Players on the same amount keep their Challenge 1 order.</div>
+<p class="note"><b>Also on screen:</b> The game’s money readout, above the ladder. The voice-over about collecting rent from Mandy starts 9 s later.</p></div></article><article class="card" id="m02"><div class="vid"><video controls preload="metadata" playsinline poster="media/n02_context.jpg?2" src="media/n02_context.mp4?2" aria-label="Preview of Tanner stays 1st at 11:47"></video>
+<p class="cap">On the current cut with sound, ¾ s either side. <button class="lk" data-v="02" data-k="b">Watch the graphic on its own</button></p></div>
+<div class="body"><h3><span class="t">11:47</span>Tanner stays 1st</h3><p>Tanner opens the weapon wheel with $7,760 in the bank, $5,014 more than at 4:51, and stays top.</p>
+<div class="space" role="img" aria-label="54 s clear after Logan’s elimination card, 38 s clear before Alan’s 12:28 ladder"><div class="sp" style="flex-grow:54"><b>54 s clear</b><span>since Logan’s elimination card</span></div><div class="now"></div><div class="sp r" style="flex-grow:38"><b>38 s clear</b><span>until Alan’s 12:28 ladder</span></div></div>
+<dl><div><dt>Start at</dt><dd class="tc">00:11:46;28</dd></div><div><dt>Length</dt><dd>2.9 s</dd></div><div><dt>Tanner’s money</dt><dd>$2,746 → $7,760 <span class="mny">+$5,014</span></dd></div></dl>
+<p class="aft"><span>Ladder after</span><b>Tanner $7,760</b> · Shawn $0<sup>*</sup> · Alan $0<sup>*</sup> · Alex $0<sup>*</sup> · Kat $0<sup>*</sup></p>
+<div class="acts"><a class="btn main" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML02_TANNER_11m47s_stays-1st.mov">Download this layer <small>21 MB</small></a><button class="copy" data-name="ML02_TANNER_11m47s_stays-1st.mov">Copy file name</button><a class="wav" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML02_TANNER_11m47s_stays-1st.wav">Sound as WAV</a></div>
+<div class="todo ok"><b>Check:</b> Drop in as is.</div>
+<p class="note"><b>Also on screen:</b> The weapon wheel, and from about 1 s in its stats panel at bottom right. The ladder sits just above that panel.</p></div></article><article class="card" id="m04"><div class="vid"><video controls preload="metadata" playsinline poster="media/n04_context.jpg?2" src="media/n04_context.mp4?2" aria-label="Preview of Alan climbs from 2nd to 1st at 22:05"></video>
+<p class="cap">On the current cut with sound, ¾ s either side. <button class="lk" data-v="04" data-k="b">Watch the graphic on its own</button></p></div>
+<div class="body"><h3><span class="t">22:05</span>Alan climbs from 2nd to 1st</h3><p>Alan has $10,000 under his ammo count and takes 1st from Tanner.</p>
+<div class="space" role="img" aria-label="35 s clear after Kat’s elimination card, 39 s clear before Alex’s 22:47 ladder"><div class="sp" style="flex-grow:35"><b>35 s clear</b><span>since Kat’s elimination card</span></div><div class="now"></div><div class="sp r" style="flex-grow:39"><b>39 s clear</b><span>until Alex’s 22:47 ladder</span></div></div>
+<dl><div><dt>Start at</dt><dd class="tc">00:22:04;27</dd></div><div><dt>Length</dt><dd>2.9 s</dd></div><div><dt>Alan’s money</dt><dd>$36 → $10,000 <span class="mny">+$9,964</span></dd></div></dl>
+<p class="aft"><span>Ladder after</span><b>Alan $10,000</b> · Tanner $7,760 · Alex $0<sup>*</sup></p>
+<div class="acts"><a class="btn main" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML04_ALAN_22m05s_2nd-to-1st.mov">Download this layer <small>16 MB</small></a><button class="copy" data-name="ML04_ALAN_22m05s_2nd-to-1st.mov">Copy file name</button><a class="wav" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML04_ALAN_22m05s_2nd-to-1st.wav">Sound as WAV</a></div>
+<div class="todo ok"><b>Check:</b> Alan was last seen with $36 at 12:28, so +$9,964 covers everything in between. When the footage of him making it is in, a ladder there would show it better.</div>
+<p class="note"><b>Also on screen:</b> Alan’s facecam top left, and the game’s money readout top right, above the ladder.</p></div></article><article class="card" id="m05"><div class="vid"><video controls preload="metadata" playsinline poster="media/n05_context.jpg?2" src="media/n05_context.mp4?2" aria-label="Preview of Alex stays 3rd at 22:47"></video>
+<p class="cap">On the current cut with sound, ¾ s either side. <button class="lk" data-v="05" data-k="b">Watch the graphic on its own</button></p></div>
+<div class="body"><h3><span class="t">22:47</span>Alex stays 3rd</h3><p>Alex’s money is on screen for the first time: $1,579 in the bank on the map. He stays 3rd.</p>
+<div class="space" role="img" aria-label="39 s clear after Alan’s 22:05 ladder, 9 s clear before Alex’s 22:59 ladder"><div class="sp" style="flex-grow:39"><b>39 s clear</b><span>since Alan’s 22:05 ladder</span></div><div class="now"></div><div class="sp r" style="flex-grow:9"><b>9 s clear</b><span>until Alex’s 22:59 ladder</span></div></div>
+<dl><div><dt>Start at</dt><dd class="tc">00:22:47;04</dd></div><div><dt>Length</dt><dd>2.9 s</dd></div><div><dt>Alex’s money</dt><dd>$0 → $1,579 <span class="mny">+$1,579</span></dd></div></dl>
+<p class="aft"><span>Ladder after</span>Alan $10,000 · Tanner $7,760 · <b>Alex $1,579</b></p>
+<div class="acts"><a class="btn main" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML05_ALEX_22m47s_stays-3rd.mov">Download this layer <small>16 MB</small></a><button class="copy" data-name="ML05_ALEX_22m47s_stays-3rd.mov">Copy file name</button><a class="wav" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML05_ALEX_22m47s_stays-3rd.wav">Sound as WAV</a></div>
+<div class="todo ok"><b>Check:</b> Drop in as is. It’s the first time Alex’s money is on screen, so he goes up from $0.</div>
+<p class="note"><b>Also on screen:</b> The map, with Alex’s facecam top left.</p></div></article>
+
+<h2>Check these first</h2><p>These 3 are made too. Each one has something to check before it goes in.</p>
+<article class="card" id="m03"><div class="vid"><video controls preload="metadata" playsinline poster="media/n03_context.jpg?2" src="media/n03_context.mp4?2" aria-label="Preview of Alan climbs from 3rd to 2nd at 12:28"></video>
+<p class="cap">On the current cut with sound, ¾ s either side. <button class="lk" data-v="03" data-k="b">Watch the graphic on its own</button></p></div>
+<div class="body"><h3><span class="t">12:28</span>Alan climbs from 3rd to 2nd</h3><p>Alan opens the weapon wheel in the water with $36. That’s enough to pass the players still on $0.</p>
+<div class="space" role="img" aria-label="38 s clear after Tanner’s 11:47 ladder, 9 min clear before Kat’s elimination card"><div class="sp" style="flex-grow:38"><b>38 s clear</b><span>since Tanner’s 11:47 ladder</span></div><div class="now warn"></div><div class="sp r" style="flex-grow:70"><b>9 min clear</b><span>until Kat’s elimination card</span></div></div>
+<dl><div><dt>Start at</dt><dd class="tc">00:12:27;19</dd></div><div><dt>Length</dt><dd>2.9 s</dd></div><div><dt>Alan’s money</dt><dd>$0 → $36 <span class="mny">+$36</span></dd></div></dl>
+<p class="aft"><span>Ladder after</span>Tanner $7,760 · <b>Alan $36</b> · Shawn $0<sup>*</sup> · Alex $0<sup>*</sup> · Kat $0<sup>*</sup></p>
+<div class="acts"><a class="btn main" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML03_ALAN_12m28s_3rd-to-2nd.mov">Download this layer <small>20 MB</small></a><button class="copy" data-name="ML03_ALAN_12m28s_3rd-to-2nd.mov">Copy file name</button><a class="wav" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML03_ALAN_12m28s_3rd-to-2nd.wav">Sound as WAV</a></div>
+<div class="todo"><b>Check:</b> +$36 is small, and Alan only passes Shawn, Alex and Kat because their money hasn’t been seen yet. Use it if you want the “Alan is broke” moment, otherwise leave it out.</div>
+<p class="note"><b>Also on screen:</b> The weapon wheel. Alan’s facecam is bottom left, clear of the ladder.</p></div></article><article class="card" id="m06"><div class="vid"><video controls preload="metadata" playsinline poster="media/n06_context.jpg?2" src="media/n06_context.mp4?2" aria-label="Preview of Alex stays 3rd at 22:59"></video>
+<p class="cap">On the current cut with sound, ¾ s either side. <button class="lk" data-v="06" data-k="b">Watch the graphic on its own</button></p></div>
+<div class="body"><h3><span class="t">22:59</span>Alex stays 3rd</h3><p>Alex shoots open the safe and his bank is down to $879, $700 less than 12 s earlier. It’s the only loss, so it’s red with no ka-ching.</p>
+<div class="space" role="img" aria-label="9 s clear after Alex’s 22:47 ladder, 5 min clear before the Chapter 2 and 3 shot lists"><div class="sp" style="flex-grow:9"><b>9 s clear</b><span>since Alex’s 22:47 ladder</span></div><div class="now warn"></div><div class="sp r" style="flex-grow:70"><b>5 min clear</b><span>until the Chapter 2 and 3 shot lists</span></div></div>
+<dl><div><dt>Start at</dt><dd class="tc">00:22:59;04</dd></div><div><dt>Length</dt><dd>2.9 s</dd></div><div><dt>Alex’s money</dt><dd>$1,579 → $879 <span class="mny neg">−$700</span></dd></div></dl>
+<p class="aft"><span>Ladder after</span>Alan $10,000 · Tanner $7,760 · <b>Alex $879</b></p>
+<div class="acts"><a class="btn main" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML06_ALEX_22m59s_stays-3rd.mov">Download this layer <small>15 MB</small></a><button class="copy" data-name="ML06_ALEX_22m59s_stays-3rd.mov">Copy file name</button><span class="wav">No sound</span></div>
+<div class="todo"><b>Check:</b> Only 12 s after the last ladder, and this safe scene is due to be reshot. Leave it out for now and redo it with the amount from the reshoot.</div>
+<p class="note"><b>Also on screen:</b> The editor note “AI / RESHOOT WITH C4 SINCE THESE CAN ACTUALLY OPEN” along the bottom.</p></div></article><article class="card" id="m07"><div class="vid"><video controls preload="metadata" playsinline poster="media/n07_context.jpg?2" src="media/n07_context.mp4?2" aria-label="Preview of Tanner climbs from 2nd to 1st at 31:15"></video>
+<p class="cap">On the current cut with sound, ¾ s either side. <button class="lk" data-v="07" data-k="b">Watch the graphic on its own</button></p></div>
+<div class="body"><h3><span class="t">31:15</span>Tanner climbs from 2nd to 1st</h3><p>Tanner’s map shows $30,486 in the bank and $5,484 cash. $35,970 puts him back on top.</p>
+<div class="space" role="img" aria-label="3 min clear after the Chapter 2 and 3 shot lists, 1 s clear before the Chapter 4 shot list"><div class="sp" style="flex-grow:70"><b>3 min clear</b><span>since the Chapter 2 and 3 shot lists</span></div><div class="now warn"></div><div class="sp r" style="flex-grow:1"><b>1 s clear</b><span>until the Chapter 4 shot list</span></div></div>
+<dl><div><dt>Start at</dt><dd class="tc">00:31:14;29</dd></div><div><dt>Length</dt><dd>2.9 s</dd></div><div><dt>Tanner’s money</dt><dd>$7,760 → $35,970 <span class="mny">+$28,210</span></dd></div></dl>
+<p class="aft"><span>Ladder after</span><b>Tanner $35,970</b> · Alan $10,000 · Alex $879</p>
+<div class="acts"><a class="btn main" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML07_TANNER_31m15s_2nd-to-1st.mov">Download this layer <small>17 MB</small></a><button class="copy" data-name="ML07_TANNER_31m15s_2nd-to-1st.mov">Copy file name</button><a class="wav" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML07_TANNER_31m15s_2nd-to-1st.wav">Sound as WAV</a></div>
+<div class="todo"><b>Check:</b> Check this is Tanner’s game: he’s in front on the facecam, but Alan and Alex are standing behind him. +$28,210 is everything since 11:47, so split it up once the money-making footage is in.</div>
+<p class="note"><b>Also on screen:</b> The map. The cash line counts up from $2,437 as the menu opens, so the ladder uses the settled figure. The Chapter 4 shot list card comes in 1 s after the ladder ends.</p></div></article>
+
+<h2>Dropping them in</h2>
 <div class="box"><ol class="steps">
 <li>The timecodes are from <code>GTA6_TRAPPED_ASSEMBLY V2</code> on Frame.io: 29.97 fps <b>drop-frame</b>, starting at 00:00:00;00, the same numbers as the Frame.io comments. If your sequence starts at 01:00:00;00, add an hour.</li>
-<li>Download the zip above, or each file from its section below.</li>
-<li>For each ladder, put the playhead on the <b>IN</b> timecode and drag the file onto an empty track above everything else so its start snaps to the playhead. Every file is 2.9 s long.</li>
-<li>The files are 1080, so on a 4K sequence use <b>Scale to Frame Size</b> (or scale 200%). The ladder then sits on the right, under the game’s own money readout.</li>
+<li>Put the playhead on the <b>Start at</b> timecode and drag the file onto an empty track above everything else so its start snaps to the playhead. Every file is 2.9 s long.</li>
+<li>The files are 1080, so on a 4K sequence use <b>Scale to Frame Size</b> (or scale 200%). Leave position alone: the ladder lands on the right, under the game’s own money readout.</li>
 <li>The money lands 0.47 s in, at the same moment as the ka-ching. If the cut has moved, line the ka-ching up with the first frame the game shows the new amount.</li>
 <li>The ka-ching is on each clip’s own audio. To put it on your sound effects tracks instead, mute the clip’s audio and use the WAV with the same name, or the single ka-ching.</li>
-<li>Format of every file: QuickTime ProRes 4444 with alpha, 1920×1080, 29.97 fps, with 24-bit 48 kHz stereo sound (#6, a loss, has none).</li>
-<li>Amounts are bank plus cash as the game shows them top right. <sup>*</sup> means that player’s money hasn’t been on screen yet, so the ladder shows $0. Eliminated players are left off: Bates after 4:25, Logan after 10:52, Shawn after 17:40, Kat after 21:30.</li>
+<li>Every file is QuickTime ProRes 4444 with alpha, 1920×1080, 29.97 fps, with 24-bit 48 kHz stereo sound (the 22:59 loss has none). If the edges look wrong, set the clip’s alpha to straight.</li>
+<li>Amounts are bank plus cash as the game shows them. <sup>*</sup> means that player’s money hasn’t been on screen yet, so the ladder shows $0. Eliminated players are left off: Bates after 4:25, Logan after 10:52, Shawn after 17:40, Kat after 21:30.</li>
 </ol></div>
-
-<h2>Where they go</h2>
-<div class="box">
-<div class="tl"><div class="tick" style="left:0.00%"><b>0:00</b></div><div class="tick" style="left:15.90%"><b>5:00</b></div><div class="tick" style="left:31.80%"><b>10:00</b></div><div class="tick" style="left:47.70%"><b>15:00</b></div><div class="tick" style="left:63.60%"><b>20:00</b></div><div class="tick" style="left:79.50%"><b>25:00</b></div><div class="tick" style="left:95.40%"><b>30:00</b></div><div class="zone" style="left:88.82%;right:0" title="Shot list cards and placeholders"></div><a class="mk" href="#n01" style="left:15.43%;width:0.50%" title="4:51 Tanner climbs from 2nd to 1st"><span>4:51</span></a><a class="mk" href="#n02" style="left:37.47%;width:0.50%" title="11:47 Tanner stays 1st"><span>11:47</span></a><a class="mk warn" href="#n03" style="left:39.62%;width:0.50%" title="12:28 Alan climbs from 3rd to 2nd"><span>12:28</span></a><a class="mk r" href="#n04" style="left:70.22%;width:0.50%" title="22:05 Alan climbs from 2nd to 1st"><span>22:05</span></a><a class="mk" href="#n05" style="left:72.46%;width:0.50%" title="22:47 Alex stays 3rd"><span>22:47</span></a><a class="mk warn" href="#n06" style="left:73.09%;width:0.50%" title="22:59 Alex stays 3rd"><span>22:59</span></a><a class="mk warn r" href="#n07" style="left:99.37%;width:0.50%" title="31:15 Tanner climbs from 2nd to 1st"><span>31:15</span></a></div>
-<div class="legend"><span><i style="background:var(--accent)"></i>Drop in as is</span><span><i style="background:var(--warn)"></i>Needs a check</span><span><i style="background:repeating-linear-gradient(135deg,#2a2e33 0 3px,#3a3f45 3px 6px)"></i>Shot list cards: money footage still to come</span></div>
-</div>
-
-<h2>At a glance</h2>
-<div class="box" style="padding:6px 12px;overflow-x:auto"><table class="sum">
-<thead><tr><th>Ladder</th><th>In the video</th><th>Money</th><th>IN</th><th>OUT</th><th>File</th><th>Check</th></tr></thead>
-<tbody><tr><td><a href="#n01">1. Tanner climbs from 2nd to 1st</a></td><td>4:51</td><td class="mny">+$2,746</td><td class="tc">00:04:51;02</td><td class="tc">00:04:53;29</td><td><a href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML01_TANNER_4m51s_2nd-to-1st.mov"><code>ML01_TANNER_4m51s_2nd-to-1st.mov</code></a></td><td>✓</td></tr><tr><td><a href="#n02">2. Tanner stays 1st</a></td><td>11:47</td><td class="mny">+$5,014</td><td class="tc">00:11:46;28</td><td class="tc">00:11:49;25</td><td><a href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML02_TANNER_11m47s_stays-1st.mov"><code>ML02_TANNER_11m47s_stays-1st.mov</code></a></td><td>✓</td></tr><tr><td><a href="#n03">3. Alan climbs from 3rd to 2nd</a></td><td>12:28</td><td class="mny">+$36</td><td class="tc">00:12:27;19</td><td class="tc">00:12:30;16</td><td><a href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML03_ALAN_12m28s_3rd-to-2nd.mov"><code>ML03_ALAN_12m28s_3rd-to-2nd.mov</code></a></td><td>⚠️</td></tr><tr><td><a href="#n04">4. Alan climbs from 2nd to 1st</a></td><td>22:05</td><td class="mny">+$9,964</td><td class="tc">00:22:04;27</td><td class="tc">00:22:07;24</td><td><a href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML04_ALAN_22m05s_2nd-to-1st.mov"><code>ML04_ALAN_22m05s_2nd-to-1st.mov</code></a></td><td>✓</td></tr><tr><td><a href="#n05">5. Alex stays 3rd</a></td><td>22:47</td><td class="mny">+$1,579</td><td class="tc">00:22:47;04</td><td class="tc">00:22:50;00</td><td><a href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML05_ALEX_22m47s_stays-3rd.mov"><code>ML05_ALEX_22m47s_stays-3rd.mov</code></a></td><td>✓</td></tr><tr><td><a href="#n06">6. Alex stays 3rd</a></td><td>22:59</td><td class="mny neg">−$700</td><td class="tc">00:22:59;04</td><td class="tc">00:23:02;03</td><td><a href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML06_ALEX_22m59s_stays-3rd.mov"><code>ML06_ALEX_22m59s_stays-3rd.mov</code></a></td><td>⚠️</td></tr><tr><td><a href="#n07">7. Tanner climbs from 2nd to 1st</a></td><td>31:15</td><td class="mny">+$28,210</td><td class="tc">00:31:14;29</td><td class="tc">00:31:17;26</td><td><a href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML07_TANNER_31m15s_2nd-to-1st.mov"><code>ML07_TANNER_31m15s_2nd-to-1st.mov</code></a></td><td>⚠️</td></tr></tbody></table></div>
-
-<section class="note" id="n01">
-<div class="note-head"><span class="num">1</span><h3>Tanner climbs from 2nd to 1st</h3><span class="tag">4:51</span></div>
-<div class="note-body">
-<div class="grid">
-<figure><video src="media/n01_graphic.mp4?2" poster="media/n01_graphic.jpg?2" controls loop playsinline preload="metadata"></video><figcaption>New graphic, with its sound (the checkerboard is transparent)</figcaption></figure>
-<figure><video src="media/n01_context.mp4?2" poster="media/n01_context.jpg?2" controls loop playsinline preload="metadata"></video><figcaption>Where it goes in the current cut, with ¾ s of handles</figcaption></figure>
-</div>
-<dl class="spec">
-<dt>IN → OUT</dt><dd><span class="tcbig">00:04:51;02</span> → 00:04:53;29 &nbsp;(2.9 s)</dd>
-<dt>Money on screen from</dt><dd>00:04:51;12 · the ladder’s money lands 0.43 s in</dd>
-<dt>What the game shows</dt><dd>Bank $2,746, cash $0 (top right) as Tanner walks off the deck</dd>
-<dt>Money</dt><dd>Tanner $0 → $2,746 <span class="mny">(+$2,746)</span></dd>
-<dt>Ladder after</dt><dd><b>Tanner $2,746</b> · Shawn $0<sup>*</sup> · Alan $0<sup>*</sup> · Logan $0<sup>*</sup> · Alex $0<sup>*</sup> · Kat $0<sup>*</sup></dd>
-<dt>Track</dt><dd>An empty track above everything else</dd>
-<dt>File</dt><dd><span class="path" id="p01">ML01_TANNER_4m51s_2nd-to-1st.mov</span><button class="copy" data-copy="p01">Copy</button> <a class="dl" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML01_TANNER_4m51s_2nd-to-1st.mov">Download (24 MB)</a></dd>
-<dt>Sound</dt><dd>The ka-ching is on the clip’s own audio. Also as <a href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML01_TANNER_4m51s_2nd-to-1st.wav">its own WAV</a>, same length as the clip.</dd>
-<dt>Already on screen</dt><dd>The game’s money readout, above the ladder. Nothing else. The voice-over about collecting rent from Mandy starts 9 s later. 7 min before #2.</dd>
-</dl>
-<div class="todo ok"><b>Check:</b> Shawn, Alan, Logan, Alex and Kat show $0 because their money hasn’t been on screen yet. Players on the same amount keep their Challenge 1 finishing order.</div>
-</div></section>
-<section class="note" id="n02">
-<div class="note-head"><span class="num">2</span><h3>Tanner stays 1st</h3><span class="tag">11:47</span></div>
-<div class="note-body">
-<div class="grid">
-<figure><video src="media/n02_graphic.mp4?2" poster="media/n02_graphic.jpg?2" controls loop playsinline preload="metadata"></video><figcaption>New graphic, with its sound (the checkerboard is transparent)</figcaption></figure>
-<figure><video src="media/n02_context.mp4?2" poster="media/n02_context.jpg?2" controls loop playsinline preload="metadata"></video><figcaption>Where it goes in the current cut, with ¾ s of handles</figcaption></figure>
-</div>
-<dl class="spec">
-<dt>IN → OUT</dt><dd><span class="tcbig">00:11:46;28</span> → 00:11:49;25 &nbsp;(2.9 s)</dd>
-<dt>Money on screen from</dt><dd>00:11:47;09 · the ladder’s money lands 0.47 s in</dd>
-<dt>What the game shows</dt><dd>Bank $7,760, cash $0 as Tanner opens the weapon wheel</dd>
-<dt>Money</dt><dd>Tanner $2,746 → $7,760 <span class="mny">(+$5,014)</span></dd>
-<dt>Ladder after</dt><dd><b>Tanner $7,760</b> · Shawn $0<sup>*</sup> · Alan $0<sup>*</sup> · Alex $0<sup>*</sup> · Kat $0<sup>*</sup></dd>
-<dt>Track</dt><dd>An empty track above everything else</dd>
-<dt>File</dt><dd><span class="path" id="p02">ML02_TANNER_11m47s_stays-1st.mov</span><button class="copy" data-copy="p02">Copy</button> <a class="dl" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML02_TANNER_11m47s_stays-1st.mov">Download (21 MB)</a></dd>
-<dt>Sound</dt><dd>The ka-ching is on the clip’s own audio. Also as <a href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML02_TANNER_11m47s_stays-1st.wav">its own WAV</a>, same length as the clip.</dd>
-<dt>Already on screen</dt><dd>The weapon wheel, and from about 1 s in its stats panel at bottom right. The ladder sits just above that panel. 7 min after #1, 41 s before #3.</dd>
-</dl>
-<div class="todo ok"><b>Check:</b> Drop in as is.</div>
-</div></section>
-<section class="note" id="n03">
-<div class="note-head"><span class="num">3</span><h3>Alan climbs from 3rd to 2nd</h3><span class="tag">12:28</span><span class="flagw">Needs a check</span></div>
-<div class="note-body">
-<div class="grid">
-<figure><video src="media/n03_graphic.mp4?2" poster="media/n03_graphic.jpg?2" controls loop playsinline preload="metadata"></video><figcaption>New graphic, with its sound (the checkerboard is transparent)</figcaption></figure>
-<figure><video src="media/n03_context.mp4?2" poster="media/n03_context.jpg?2" controls loop playsinline preload="metadata"></video><figcaption>Where it goes in the current cut, with ¾ s of handles</figcaption></figure>
-</div>
-<dl class="spec">
-<dt>IN → OUT</dt><dd><span class="tcbig">00:12:27;19</span> → 00:12:30;16 &nbsp;(2.9 s)</dd>
-<dt>Money on screen from</dt><dd>00:12:28;00 · the ladder’s money lands 0.47 s in</dd>
-<dt>What the game shows</dt><dd>$36 as Alan opens the weapon wheel in the water (one line, no bank figure)</dd>
-<dt>Money</dt><dd>Alan $0 → $36 <span class="mny">(+$36)</span></dd>
-<dt>Ladder after</dt><dd>Tanner $7,760 · <b>Alan $36</b> · Shawn $0<sup>*</sup> · Alex $0<sup>*</sup> · Kat $0<sup>*</sup></dd>
-<dt>Track</dt><dd>An empty track above everything else</dd>
-<dt>File</dt><dd><span class="path" id="p03">ML03_ALAN_12m28s_3rd-to-2nd.mov</span><button class="copy" data-copy="p03">Copy</button> <a class="dl" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML03_ALAN_12m28s_3rd-to-2nd.mov">Download (20 MB)</a></dd>
-<dt>Sound</dt><dd>The ka-ching is on the clip’s own audio. Also as <a href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML03_ALAN_12m28s_3rd-to-2nd.wav">its own WAV</a>, same length as the clip.</dd>
-<dt>Already on screen</dt><dd>The weapon wheel. Alan’s facecam is bottom left, clear of the ladder. 41 s after #2, 10 min before #4.</dd>
-</dl>
-<div class="todo"><b>Check:</b> +$36 is small, and Alan only passes Shawn, Alex and Kat because their money hasn’t been seen yet. Use it if you want the “Alan is broke” moment, otherwise leave it out.</div>
-</div></section>
-<section class="note" id="n04">
-<div class="note-head"><span class="num">4</span><h3>Alan climbs from 2nd to 1st</h3><span class="tag">22:05</span></div>
-<div class="note-body">
-<div class="grid">
-<figure><video src="media/n04_graphic.mp4?2" poster="media/n04_graphic.jpg?2" controls loop playsinline preload="metadata"></video><figcaption>New graphic, with its sound (the checkerboard is transparent)</figcaption></figure>
-<figure><video src="media/n04_context.mp4?2" poster="media/n04_context.jpg?2" controls loop playsinline preload="metadata"></video><figcaption>Where it goes in the current cut, with ¾ s of handles</figcaption></figure>
-</div>
-<dl class="spec">
-<dt>IN → OUT</dt><dd><span class="tcbig">00:22:04;27</span> → 00:22:07;24 &nbsp;(2.9 s)</dd>
-<dt>Money on screen from</dt><dd>00:22:05;07 · the ladder’s money lands 0.43 s in</dd>
-<dt>What the game shows</dt><dd>$10,000 under Alan’s ammo count, indoors</dd>
-<dt>Money</dt><dd>Alan $36 → $10,000 <span class="mny">(+$9,964)</span></dd>
-<dt>Ladder after</dt><dd><b>Alan $10,000</b> · Tanner $7,760 · Alex $0<sup>*</sup></dd>
-<dt>Track</dt><dd>An empty track above everything else</dd>
-<dt>File</dt><dd><span class="path" id="p04">ML04_ALAN_22m05s_2nd-to-1st.mov</span><button class="copy" data-copy="p04">Copy</button> <a class="dl" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML04_ALAN_22m05s_2nd-to-1st.mov">Download (16 MB)</a></dd>
-<dt>Sound</dt><dd>The ka-ching is on the clip’s own audio. Also as <a href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML04_ALAN_22m05s_2nd-to-1st.wav">its own WAV</a>, same length as the clip.</dd>
-<dt>Already on screen</dt><dd>Alan’s facecam top left, the game’s money readout top right above the ladder. 10 min after #3, 42 s before #5.</dd>
-</dl>
-<div class="todo ok"><b>Check:</b> Alan was last seen with $36 at 12:28, so +$9,964 covers everything in between. When the footage of him making it is in, a ladder there would show it better.</div>
-</div></section>
-<section class="note" id="n05">
-<div class="note-head"><span class="num">5</span><h3>Alex stays 3rd</h3><span class="tag">22:47</span></div>
-<div class="note-body">
-<div class="grid">
-<figure><video src="media/n05_graphic.mp4?2" poster="media/n05_graphic.jpg?2" controls loop playsinline preload="metadata"></video><figcaption>New graphic, with its sound (the checkerboard is transparent)</figcaption></figure>
-<figure><video src="media/n05_context.mp4?2" poster="media/n05_context.jpg?2" controls loop playsinline preload="metadata"></video><figcaption>Where it goes in the current cut, with ¾ s of handles</figcaption></figure>
-</div>
-<dl class="spec">
-<dt>IN → OUT</dt><dd><span class="tcbig">00:22:47;04</span> → 00:22:50;00 &nbsp;(2.9 s)</dd>
-<dt>Money on screen from</dt><dd>00:22:47;14 · the ladder’s money lands 0.43 s in</dd>
-<dt>What the game shows</dt><dd>Bank $1,579, cash $0 on the map</dd>
-<dt>Money</dt><dd>Alex $0 → $1,579 <span class="mny">(+$1,579)</span></dd>
-<dt>Ladder after</dt><dd>Alan $10,000 · Tanner $7,760 · <b>Alex $1,579</b></dd>
-<dt>Track</dt><dd>An empty track above everything else</dd>
-<dt>File</dt><dd><span class="path" id="p05">ML05_ALEX_22m47s_stays-3rd.mov</span><button class="copy" data-copy="p05">Copy</button> <a class="dl" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML05_ALEX_22m47s_stays-3rd.mov">Download (16 MB)</a></dd>
-<dt>Sound</dt><dd>The ka-ching is on the clip’s own audio. Also as <a href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML05_ALEX_22m47s_stays-3rd.wav">its own WAV</a>, same length as the clip.</dd>
-<dt>Already on screen</dt><dd>The map, with Alex’s facecam top left. 42 s after #4, 12 s before #6.</dd>
-</dl>
-<div class="todo ok"><b>Check:</b> Drop in as is. It’s the first time Alex’s money is on screen, so he goes from $0.</div>
-</div></section>
-<section class="note" id="n06">
-<div class="note-head"><span class="num">6</span><h3>Alex stays 3rd</h3><span class="tag">22:59</span><span class="flagw">Needs a check</span></div>
-<div class="note-body">
-<div class="grid">
-<figure><video src="media/n06_graphic.mp4?2" poster="media/n06_graphic.jpg?2" controls loop playsinline preload="metadata"></video><figcaption>New graphic, with its sound (the checkerboard is transparent)</figcaption></figure>
-<figure><video src="media/n06_context.mp4?2" poster="media/n06_context.jpg?2" controls loop playsinline preload="metadata"></video><figcaption>Where it goes in the current cut, with ¾ s of handles</figcaption></figure>
-</div>
-<dl class="spec">
-<dt>IN → OUT</dt><dd><span class="tcbig">00:22:59;04</span> → 00:23:02;03 &nbsp;(2.9 s)</dd>
-<dt>Money on screen from</dt><dd>00:22:59;15 · the ladder’s money lands 0.47 s in</dd>
-<dt>What the game shows</dt><dd>Bank $879, cash $0 as Alex shoots open the safe: $700 less than 12 s earlier</dd>
-<dt>Money</dt><dd>Alex $1,579 → $879 <span class="mny neg">(−$700)</span></dd>
-<dt>Ladder after</dt><dd>Alan $10,000 · Tanner $7,760 · <b>Alex $879</b></dd>
-<dt>Track</dt><dd>An empty track above everything else</dd>
-<dt>File</dt><dd><span class="path" id="p06">ML06_ALEX_22m59s_stays-3rd.mov</span><button class="copy" data-copy="p06">Copy</button> <a class="dl" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML06_ALEX_22m59s_stays-3rd.mov">Download (15 MB)</a></dd>
-<dt>Sound</dt><dd>No sound (money going down).</dd>
-<dt>Already on screen</dt><dd>The editor note “AI / RESHOOT WITH C4 SINCE THESE CAN ACTUALLY OPEN” along the bottom. This is the only ladder that shows a loss: red, and no ka-ching. 12 s after #5, 8 min before #7.</dd>
-</dl>
-<div class="todo"><b>Check:</b> Only 12 s after the last ladder, and this safe scene is due to be reshot. Leave it out for now and redo it with the amount from the reshoot.</div>
-</div></section>
-<section class="note" id="n07">
-<div class="note-head"><span class="num">7</span><h3>Tanner climbs from 2nd to 1st</h3><span class="tag">31:15</span><span class="flagw">Needs a check</span></div>
-<div class="note-body">
-<div class="grid">
-<figure><video src="media/n07_graphic.mp4?2" poster="media/n07_graphic.jpg?2" controls loop playsinline preload="metadata"></video><figcaption>New graphic, with its sound (the checkerboard is transparent)</figcaption></figure>
-<figure><video src="media/n07_context.mp4?2" poster="media/n07_context.jpg?2" controls loop playsinline preload="metadata"></video><figcaption>Where it goes in the current cut, with ¾ s of handles</figcaption></figure>
-</div>
-<dl class="spec">
-<dt>IN → OUT</dt><dd><span class="tcbig">00:31:14;29</span> → 00:31:17;26 &nbsp;(2.9 s)</dd>
-<dt>Money on screen from</dt><dd>00:31:15;10 · the ladder’s money lands 0.47 s in</dd>
-<dt>What the game shows</dt><dd>Bank $30,486, cash $5,484 on the map (the cash line counts up from $2,437 as the menu opens)</dd>
-<dt>Money</dt><dd>Tanner $7,760 → $35,970 <span class="mny">(+$28,210)</span></dd>
-<dt>Ladder after</dt><dd><b>Tanner $35,970</b> · Alan $10,000 · Alex $879</dd>
-<dt>Track</dt><dd>An empty track above everything else</dd>
-<dt>File</dt><dd><span class="path" id="p07">ML07_TANNER_31m15s_2nd-to-1st.mov</span><button class="copy" data-copy="p07">Copy</button> <a class="dl" href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML07_TANNER_31m15s_2nd-to-1st.mov">Download (17 MB)</a></dd>
-<dt>Sound</dt><dd>The ka-ching is on the clip’s own audio. Also as <a href="https://github.com/majieddd/gta6-money-ladder/releases/download/money-v1/ML07_TANNER_31m15s_2nd-to-1st.wav">its own WAV</a>, same length as the clip.</dd>
-<dt>Already on screen</dt><dd>The map. The Chapter 4 shot list card comes in about 2 s after the ladder ends. 8 min after #6.</dd>
-</dl>
-<div class="todo"><b>Check:</b> Check this is Tanner’s game: he’s in front on the facecam, but Alan and Alex are standing behind him. +$28,210 is everything since 11:47, so split it up once the money-making footage is in.</div>
-</div></section>
 
 <h2 id="sound">The money sound</h2>
 <div class="box sound">
@@ -253,11 +187,25 @@ footer{color:var(--muted);font-size:13px;margin-top:50px}
 
 <h2>Where more ladders can go</h2>
 <div class="box"><p style="margin:0 0 14px;color:var(--muted)">When the money-making footage is in and the game shows the amount, a ladder can go at each of these. Each ladder comes from one line of data (who, when, how much), so new ones are quick to make and the $0 placeholders fill in as people’s money appears.</p>
-<div class="cols"><div class="col"><h3>In this cut, money talked about but no amount on screen</h3><ul class="later"><li><span class="t">3:28</span>Kat: “I swear they got our cash in here, grab it!”</li><li><span class="t">3:42</span>“We were able to grab that cash from them back there”</li><li><span class="t">5:00</span>Voice-over: collecting the rent from Mandy</li><li><span class="t">6:13</span>“Collect the cash”: the cut ends before the amount shows</li><li><span class="t">19:22</span>“The money!” in Shawn’s mission</li><li><span class="t">22:59</span>The safe, due to be reshot with C4</li></ul></div><div class="col"><h3>Money missions on the shot list cards (27:56 to the end)</h3><ul class="later"><li><span class="t">Ch 2</span>Helping Dunk rob meds from Dr. Bill</li><li><span class="t">Ch 2</span>The robbery sequence with Jason and Lucia, including the strip club</li><li><span class="t">Ch 3</span>The setups for the cartel heist, and the heist itself</li><li><span class="t">Ch 3</span>Credit Check / meeting Valentina</li><li><span class="t">Ch 4</span>VCIA takeover / Power Play</li><li><span class="t">Ch 4</span>VCIA takedown / airport heist</li></ul></div></div></div>
+<div class="cols"><div class="col"><h3>In this cut, money talked about but no amount on screen</h3><ul class="later"><li><span class="t">3:28</span>Kat: “I swear they got our cash in here, grab it!”</li><li><span class="t">3:42</span>“We were able to grab that cash from them back there”</li><li><span class="t">5:00</span>Voice-over: collecting the rent from Mandy</li><li><span class="t">6:13</span>“Collect the cash”: the cut ends before the amount shows</li><li><span class="t">19:22</span>“The money!” in Shawn’s mission</li><li><span class="t">22:59</span>The safe, due to be reshot with C4</li></ul></div><div class="col"><h3>Money missions on the shot list cards (27:55 and 31:19)</h3><ul class="later"><li><span class="t">Ch 2</span>Helping Dunk rob meds from Dr. Bill</li><li><span class="t">Ch 2</span>The robbery sequence with Jason and Lucia, including the strip club</li><li><span class="t">Ch 3</span>The setups for the cartel heist, and the heist itself</li><li><span class="t">Ch 3</span>Credit Check / meeting Valentina</li><li><span class="t">Ch 4</span>VCIA takeover / Power Play</li><li><span class="t">Ch 4</span>VCIA takedown / airport heist</li></ul></div></div></div>
 
 <footer>Previews are 720p H.264 and only for checking placement. Always edit with the ProRes files. Same neon look as the <a href="https://majieddd.github.io/gta6-health-ladder/">health ladders</a>, without the bars.</footer>
 </div>
+<dialog id="dlg" aria-label="Preview"><form method="dialog"><button>Close</button></form><video controls playsinline></video></dialog>
 <script>
-document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.copy).textContent.trim();navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1200)}).catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const g=getSelection();g.removeAllRanges();g.addRange(r);b.textContent='Selected – press ⌘C'})}));
+const d=document.getElementById('dlg'),dv=d.querySelector('video'),tip=document.getElementById('tip'),cv=[...document.querySelectorAll('.card video')];
+cv.forEach(v=>v.addEventListener('play',()=>cv.forEach(o=>o!==v&&o.pause())));
+const look=()=>document.querySelector('[data-look=b]').getAttribute('aria-pressed')=='true'?'b':'a';
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{cv.forEach(v=>v.pause());const k=b.dataset.k||(b.classList.contains('tv')?look():'a');dv.src='media/n'+b.dataset.v+(k=='b'?'_graphic':'_context')+'.mp4?2';d.showModal();dv.play().catch(()=>{})});
+d.addEventListener('close',()=>dv.pause());d.addEventListener('click',e=>{if(e.target===d)d.close()});
+const gv=[...document.querySelectorAll('.grid video')],pa=document.getElementById('pa');let playing=true;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&playing)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.15});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){playing=false;pa.textContent='Play all'}
+gv.forEach(v=>io.observe(v));
+pa.onclick=()=>{playing=!playing;pa.textContent=playing?'Pause all':'Play all';gv.forEach(v=>{if(playing){v.currentTime=0;v.play().catch(()=>{})}else v.pause()})};
+document.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>{const k=b.dataset.look;document.querySelectorAll('[data-look]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ gv.forEach(v=>{v.poster=v.dataset['p'+k];v.src=v.dataset[k];if(playing)v.play().catch(()=>{})})});
+document.querySelectorAll('.mk').forEach(m=>{const on=()=>{const r=m.getBoundingClientRect();tip.textContent=m.dataset.tip;const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=r.top-tip.offsetHeight-6+'px';tip.style.opacity=1},off=()=>tip.style.opacity=0;m.addEventListener('mouseenter',on);m.addEventListener('focus',on);m.addEventListener('mouseleave',off);m.addEventListener('blur',off)});
+document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.name).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy file name',1200)}).catch(()=>{b.textContent=b.dataset.name}));
 </script>
 </body></html>
